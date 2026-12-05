@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-label="NOUN Companion">
+  <title>NOUN Companion (for dark backgrounds)</title>
+  <rect width="120" height="120" rx="28" fill="#087A43"/>
+  <circle cx="60" cy="33" r="12" fill="#F2C94C"/>
+  <path d="M60 94C47 83 32 79 17 81V53C32 51 47 55 60 66Z" fill="#FFFFFF"/>
+  <path d="M60 94C73 83 88 79 103 81V53C88 51 73 55 60 66Z" fill="#E3F1E8"/>
+  <path d="M85 56.5V76l4.5-3.2 4.5 3.2V57.6Z" fill="#C62828"/>
+  <path d="M60 66V94" stroke="#064E32" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="146" y="58" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="44" fill="#FFFFFF" letter-spacing="1">NOUN</text>
+  <text x="146" y="98" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="34" fill="#F2C94C">Companion</text>
+</svg>

@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOUN Companion Developer Proposal</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik5PVU4gQ29tcGFuaW9uIj4KICA8dGl0bGU+Tk9VTiBDb21wYW5pb248L3RpdGxlPgogIDxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjgiIGZpbGw9IiMwODdBNDMiLz4KICA8IS0tIHRoZSBjb21wYW5pb246IGEgZ29sZCBoZWFkIGFib3ZlIGFuIG9wZW4gYm9vaywgdGhlIGJvb2sncyBwYWdlcyBhcmUgaXRzIG9wZW4gYXJtcyAtLT4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjMzIiByPSIxMiIgZmlsbD0iI0YyQzk0QyIvPgogIDxwYXRoIGQ9Ik02MCA5NEM0NyA4MyAzMiA3OSAxNyA4MVY1M0MzMiA1MSA0NyA1NSA2MCA2NloiIGZpbGw9IiNGRkZGRkYiLz4KICA8cGF0aCBkPSJNNjAgOTRDNzMgODMgODggNzkgMTAzIDgxVjUzQzg4IDUxIDczIDU1IDYwIDY2WiIgZmlsbD0iI0UzRjFFOCIvPgogIDxwYXRoIGQ9Ik04NSA1Ni41Vjc2bDQuNS0zLjIgNC41IDMuMlY1Ny42WiIgZmlsbD0iI0M2MjgyOCIvPgogIDxwYXRoIGQ9Ik02MCA2NlY5NCIgc3Ryb2tlPSIjMDY0RTMyIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal developer brief, calm and exact
+   IDEA: a bound project specification with a green cover band
+   PICTURE: cover band showing the two-part product + key facts
+   COLOUR and TYPE: NOUN-inspired green #087A43 / deep #064E32, gold accent; Manrope headings, Source Serif body
+   LAYOUT: cover band, section link row, single reading column with wide tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14201a,#e6efe9);--mute:light-dark(#4f5f56,#a9bab0);
+--green:#087A43;--deep:#064E32;--gold:#F2C94C;--line:light-dark(#dfe7e2,#24352b);--soft:light-dark(#F5F8F5,#14231b);--link:light-dark(#087A43,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.cover{background:var(--deep);color:#fff;padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(28px,4vw,48px)}
+.cover .in{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.brand{display:flex;align-items:center;gap:14px;margin:0 0 26px;font:800 24px Manrope,sans-serif;letter-spacing:.5px}.brand svg{width:56px;height:56px;flex:none}.brand em{font-style:normal;font-weight:600;color:var(--gold)}
+.kicker{font:600 15px Manrope,sans-serif;color:var(--gold);margin:0 0 10px}
+h1{font:800 clamp(32px,5vw,50px)/1.05 Manrope,sans-serif;margin:0 0 14px;text-wrap:balance}
+.sub{font-size:18px;color:#d6eadf;margin:0;max-width:34em}
+.parts{display:grid;gap:12px}
+.part{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:16px 18px}
+.part b{display:block;font:700 17px Manrope,sans-serif;color:#fff}.part span{font-size:15px;color:#cfe3d7}
+.part.b{background:var(--green)}
+.facts{max-width:1100px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:8px 22px;font:500 14px Manrope,sans-serif;color:#cfe3d7}
+.facts strong{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--soft);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);font:600 14px Manrope,sans-serif}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:8px}nav a:hover{background:var(--line)}
+@media(max-width:900px){nav{position:static}}
+main{max-width:880px;margin:auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 80px}
+h2{font:800 clamp(24px,3vw,30px)/1.15 Manrope,sans-serif;margin:56px 0 14px;padding-top:18px;border-top:3px solid var(--green);text-wrap:balance}
+h3{font:700 19px/1.3 Manrope,sans-serif;margin:30px 0 8px}
+p,li{max-width:68ch}ul,ol{padding-inline-start:1.3em}li{margin:3px 0}
+a{color:var(--link)}
+strong{font-weight:600}
+code{font:14px ui-monospace,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+blockquote{margin:18px 0;padding:12px 18px;border-inline-start:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font:700 14px Manrope,sans-serif;text-align:start;background:var(--soft);border-bottom:2px solid var(--green)}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td code{white-space:nowrap}
+hr{display:none}
+.note{font:500 14px Manrope,sans-serif;color:var(--mute);margin-top:48px}
+@media(max-width:700px){.cover .in{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}}
+</style></head><body>
+<header class="cover"><div class="in">
+<div><div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true">  <title>NOUN Companion</title>
+  <rect width="120" height="120" rx="28" fill="#087A43"/>
+  <!-- the companion: a gold head above an open book, the book's pages are its open arms -->
+  <circle cx="60" cy="33" r="12" fill="#F2C94C"/>
+  <path d="M60 94C47 83 32 79 17 81V53C32 51 47 55 60 66Z" fill="#FFFFFF"/>
+  <path d="M60 94C73 83 88 79 103 81V53C88 51 73 55 60 66Z" fill="#E3F1E8"/>
+  <path d="M85 56.5V76l4.5-3.2 4.5 3.2V57.6Z" fill="#C62828"/>
+  <path d="M60 66V94" stroke="#064E32" stroke-width="2.5" stroke-linecap="round"/>
+</svg><span>NOUN <em>Companion</em></span></div><p class="kicker">Software development proposal · Version 2.0 · 5 December 2026</p>
+<h1>NOUN Companion</h1>
+<p class="sub">A student companion and AI-powered virtual classroom for National Open University of Nigeria students. Web, Android and iOS, built in TypeScript end to end.</p></div>
+<div class="parts">
+<div class="part"><b>A · Student Companion</b><span>Profile, NOUN Portal Sync, courses, results &amp; CGPA, calendar, TMAs, complaints, payments, library, community. Mostly free.</span></div>
+<div class="part b"><b>B · AI Classroom</b><span>Course PDFs taught by an AI lecturer avatar: watch, listen, read, ask, practise, get assessed. Paid.</span></div>
+</div></div>
+<div class="facts"><span><strong>Stack</strong> Next.js · Expo · Node · PostgreSQL</span><span><strong>MVP</strong> 18 weeks, web + Android</span><span><strong>Status</strong> Independent, not affiliated with NOUN</span></div>
+</header>
+<nav aria-label="Sections"><a href="#s1">1. Project Overview</a><a href="#s2">2. Project Objectives</a><a href="#s3">3. Independence &amp; Noun Data Rules (Mandatory)</a><a href="#s4">4. Part A — Student Companion: Functional Requirements</a><a href="#s5">5. Part B — Ai Classroom: Functional Requirements</a><a href="#s6">6. Monetisation And Payments</a><a href="#s7">7. Administration Dashboard</a><a href="#s8">8. Ai Architecture</a><a href="#s9">9. User Interface And Brand</a><a href="#s10">10. Technology Stack</a><a href="#s11">11. Database Modules</a><a href="#s12">12. Security, Reliability And Performance</a><a href="#s13">13. Development Phases And Roadmap</a><a href="#s14">14. Team</a><a href="#s15">15. Development Deliverables</a><a href="#s16">16. Testing And Acceptance Criteria</a><a href="#s17">17. Key Risks And Considerations</a><a href="#s18">18. Final Product Vision</a></nav>
+<main id="doc"><h2 id="s1">1. PROJECT OVERVIEW</h2>
+<p>NOUN students study mostly alone. They receive PDF course materials but rarely have anyone to teach them. They also have to manage their studies across several separate NOUN portals: the student portal, e-learning, student support and the website.</p>
+<p>NOUN Companion solves both problems in one app:</p>
+<blockquote>
+<p><strong>One account. One dashboard. Everything a NOUN student needs to plan, learn and pass.</strong>
+<em>Learn at your place, at your pace.</em></p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Purpose</th>
+<th>Business role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Student Companion</strong></td>
+<td>Organises the student's academic life: profile, courses and semesters, results and CGPA, TMA and exam deadlines, calendar, announcements, NOUN portal sync, portal links and guides, complaints, payment records, library, exam practice, study centres, community, graduation, projects and SIWES, notifications, AI assistant</td>
+<td>Mostly free. Brings students in and keeps them using it daily</td>
+</tr>
+<tr>
+<td><strong>B. AI Classroom</strong></td>
+<td>Turns course PDFs into taught courses: an AI lecturer avatar, watch/listen/read lessons, interactive diagrams, Ask My Lecturer, assessments, oral tests, practical labs, personalised revision, progress, certificates</td>
+<td>Paid. Main revenue and the product's defining feature</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two parts share one account, one dashboard, one backend and one course knowledge base. Examples of how they connect:
+- A course added to the student's semester triggers an offer of its AI course.
+- Exam dates drive revision reminders.
+- Weak topics from AI Classroom quizzes show on the dashboard.
+- Missing scores found in synced or imported results open the complaint assistant.</p>
+<hr />
+<h2 id="s2">2. PROJECT OBJECTIVES</h2>
+<ol>
+<li>Give NOUN students one dashboard for their academic life.</li>
+<li>Bring NOUN portal information into the app <strong>without an official API</strong>, through student-controlled portal sync, document import and curated public information.</li>
+<li>Convert course PDFs into structured digital courses with an AI course generation engine.</li>
+<li>Provide an AI lecturer avatar that teaches, explains and answers questions in context.</li>
+<li>Deliver learning by video, audio and text, including offline use and low-data usage.</li>
+<li>Provide quizzes, practice exams, oral assessments and practical labs.</li>
+<li>Track progress and mastery, and recommend what to revise.</li>
+<li>Monetise through course purchases and subscriptions while keeping core planning tools free.</li>
+<li>Give administrators full content, academic, AI, financial and system control.</li>
+<li>Stay clearly independent of NOUN, and lawful in how NOUN data is handled.</li>
+</ol>
+<hr />
+<h2 id="s3">3. INDEPENDENCE &amp; NOUN DATA RULES (MANDATORY)</h2>
+<p>The development team must follow these rules throughout:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No official API</td>
+<td>The app must work without any NOUN API or database access</td>
+</tr>
+<tr>
+<td>No stored NOUN passwords</td>
+<td>NOUN credentials must <strong>never</strong> be read, stored, logged or sent to our servers</td>
+</tr>
+<tr>
+<td>No background logins</td>
+<td>No scheduled or server-side logins to NOUN portals. Every portal access is started by the student, on their device</td>
+</tr>
+<tr>
+<td>Student confirms everything</td>
+<td>All imported or extracted data is shown for the student to confirm before saving</td>
+</tr>
+<tr>
+<td>Honest labels</td>
+<td>Data is labelled <em>Student-entered</em>, <em>Document-imported</em> or <em>Portal-imported</em>. Never "NOUN-verified"</td>
+</tr>
+<tr>
+<td>Official actions stay on NOUN</td>
+<td>Registration, TMA submission, exam registration and fee payment happen on NOUN's own site (via the launcher)</td>
+</tr>
+<tr>
+<td>Independence notice</td>
+<td>"Independent — not affiliated with the National Open University of Nigeria" at sign-up, in the footer, in store listings and on certificates. No NOUN logo or crest</td>
+</tr>
+<tr>
+<td>Content licensing</td>
+<td>Each course PDF's licence is recorded. No commercial use without the rights</td>
+</tr>
+<tr>
+<td>Data protection</td>
+<td>Comply with the Nigeria Data Protection Act 2023: consent, privacy policy, deletion and export, encryption</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Integration levels:</strong>
+- <strong>Level 1, at launch:</strong> Portal Sync, document import, manual entry and curated public information.
+- <strong>Level 2, needs approval from NOUN:</strong> authorised APIs.
+- <strong>Level 3, needs a partnership:</strong> live sync.</p>
+<p>Every academic record stores <code>source</code> and <code>verified</code>, so higher levels can be added later without redesign.</p>
+<hr />
+<h2 id="s4">4. PART A — STUDENT COMPANION: FUNCTIONAL REQUIREMENTS</h2>
+<h3>4.1 Registration, Authentication and Profile</h3>
+<ul>
+<li>Email/phone sign-up with OTP verification; password recovery; biometric unlock on mobile.</li>
+<li><strong>Optional "Connect NOUN Portal" step during sign-up</strong> (§4.2). It fills in the profile automatically.</li>
+<li>Manual fallback: matric number, faculty, department, programme, level, study centre.</li>
+<li>Profile photo, learning preferences (watch/listen/read), notification preferences.</li>
+<li>Device and session management; account deletion; data export.</li>
+<li>A matric number can be linked to <strong>one account only</strong>.</li>
+</ul>
+<h3>4.2 NOUN Portal Sync <em>(new)</em></h3>
+<p>Lets the student bring their NOUN portal information into the app without NOUN's API and without giving us their password.</p>
+<p><strong>Data that can be synced</strong> (only what appears on pages the student opens):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Student portal profile</td>
+<td>Full name, matric number, email, phone, faculty, department, programme, level, study centre, <strong>passport photo</strong></td>
+</tr>
+<tr>
+<td>Course registration</td>
+<td>Registered courses for the semester (code, title, credit units, status)</td>
+</tr>
+<tr>
+<td>Student support</td>
+<td>Results per semester, GPA/CGPA, outstanding courses</td>
+</tr>
+<tr>
+<td>E-learning</td>
+<td>TMA scores</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>Payment history, if NOUN displays it</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sync flow:</strong>
+1. The student taps <strong>Sync from NOUN Portal</strong> (at sign-up or later) and chooses what to sync.
+2. An <strong>in-app browser</strong> opens NOUN's official login page. The student signs in themselves, including any CAPTCHA or code NOUN asks for.
+3. After login, the app reads the relevant pages <strong>on the device</strong>, using parsing rules that can be updated from our server.
+4. A <strong>review screen</strong> shows imported values next to current values, with changes highlighted. The student ticks what to keep.
+5. <strong>OTP confirmation:</strong> our system sends a 6-digit code to the <strong>email or phone number on the student's NOUN profile</strong>; the student chooses which. It must be entered within 10 minutes. A wrong or expired code means nothing is saved.
+6. Confirmed data is saved with source <em>Portal-imported</em> and a timestamp. The account is marked <strong>Portal-linked</strong> and the matric number is locked to it.
+7. NOUN cookies and session data are cleared from the in-app browser.
+8. <strong>Re-syncs</strong> require an OTP every time by default (email is free; SMS is optional). If the portal's matric number doesn't match the linked account, the sync is blocked and support is alerted.
+9. If a page can't be read, the app falls back to <strong>PDF or screenshot import</strong> for that item.</p>
+<p><strong>Technical requirements:</strong>
+- Our code is never injected into NOUN's login page. Nothing reads the password field.
+- Parsing rules are delivered remotely and versioned, so admins can update them when NOUN changes its pages, without releasing a new app version.
+- Rate limits on syncs and OTP attempts; lockout after repeated wrong codes.
+- Logs record sync outcomes (fields imported, success/failure), <strong>never</strong> credentials or full page content.
+- Consent screen before the first sync, with text approved by legal counsel.</p>
+<h3>4.3 Dashboard</h3>
+<p>Shows:
+- Current session and semester, registered courses
+- Next exams and TMA deadlines, outstanding tasks
+- Announcements and NOUN portal status
+- CGPA snapshot
+- Continue-learning, recommended lessons and weak topics
+- Study time and streak, offline downloads
+- Subscription status, achievements
+- Quick links to NOUN portals and last portal-sync time</p>
+<h3>4.4 Courses and Semesters</h3>
+<ul>
+<li>Create sessions and semesters.</li>
+<li>Add courses from the catalogue, manually, by <strong>Portal Sync</strong>, or by <strong>registration-slip import</strong> (PDF or photo, read by OCR).</li>
+<li>Course details: descriptions, compulsory/elective, credit units, prerequisites (where verified).</li>
+<li>Status per course: registered / exam-registered / pending.</li>
+<li>Registration checklist, completion status, outstanding courses, duplicate prevention.</li>
+</ul>
+<h3>4.5 Calendar and Study Planner</h3>
+<ul>
+<li>Session calendar, registration windows, TMA, exam and venue dates.</li>
+<li><strong>Auto-generated study plan</strong> from the student's courses and exam dates.</li>
+<li>Personal timetable, reminders, Google Calendar export, change alerts.</li>
+<li>Each official date shows its source and when it was last checked.</li>
+</ul>
+<h3>4.6 Results and CGPA</h3>
+<ul>
+<li>Results come from manual entry, Portal Sync, or result-statement import (PDF or screenshot).</li>
+<li>GPA/CGPA calculation with a configurable grading scale.</li>
+<li><strong>Flags missing TMA or exam scores</strong>, with one tap to the complaint assistant.</li>
+<li>Failed and outstanding courses, charts, semester comparison, courses left to graduate, downloadable progress report.</li>
+<li>Results are labelled unofficial, and the source document or sync record is kept.</li>
+</ul>
+<h3>4.7 Digital Library</h3>
+<ul>
+<li>Organised by faculty → department → programme → level → semester → course.</li>
+<li>Three resource types: public links, licensed uploads, and the student's private files.</li>
+<li>Search, PDF reader, offline download, bookmarks, highlights and notes, recently opened, reading progress, "material updated" alerts.</li>
+<li>A tracker for collecting printed course materials from the study centre.</li>
+</ul>
+<h3>4.8 TMA and Assignment Tracker</h3>
+<ul>
+<li>TMA 1/2/3 and forum activities per course, deadlines, status, checklist, notes, reminders.</li>
+<li>TMA scores can come in through Portal Sync.</li>
+<li>Links to NOUN's official e-learning submission page. The app never submits TMAs.</li>
+</ul>
+<h3>4.9 Exam Preparation and CBT Practice</h3>
+<ul>
+<li>Exam timetable and venue; eligibility checklist (registered, paid, TMAs done); guidelines; CBT tutorial.</li>
+<li>Timed mock CBTs with randomised questions and options, explanations, question bookmarking and weak-topic analysis.</li>
+<li>Study timer, and an <strong>exam incident log</strong> for recording problems to use in a later complaint.</li>
+<li>Questions must be original or licensed, never leaked papers.</li>
+</ul>
+<h3>4.10 Complaint Assistant and Support</h3>
+<ul>
+<li><strong>Categories:</strong> registration, missing result, payment, e-learning, exam, study centre, profile, other.</li>
+<li><strong>Steps:</strong> describe the issue → attach evidence → AI explains the likely cause and official guidance → app <strong>generates the complaint letter</strong> → app opens NOUN's support portal → student records the official ticket number → follow-up reminders.</li>
+<li><strong>Our own support tickets</strong> (for app issues): status, messages, escalation of overdue tickets, FAQ knowledge base, satisfaction rating.</li>
+<li>The app never claims a complaint was submitted or resolved until the student confirms it.</li>
+</ul>
+<h3>4.11 Payment Records</h3>
+<ul>
+<li>RRR, category, amount, date; Remita receipt upload read by OCR; payment history imported by Portal Sync where available.</li>
+<li>Status flow: <em>awaiting verification</em> → confirmed by the student.</li>
+<li>Outstanding fees, wallet notes, alerts for unconfirmed payments, refund tracking, reconciliation notes.</li>
+<li>Record-keeping only. The app never processes NOUN fee payments.</li>
+</ul>
+<h3>4.12 NOUN Services Launcher and Guides</h3>
+<p>Links to the student portal, e-learning, support portal and official website, plus illustrated step-by-step guides (course registration, exam registration, checking payment by RRR, TMA submission, checking results). Links open in the external browser.</p>
+<h3>4.13 Announcements and Portal Status</h3>
+<ul>
+<li>Official, faculty, department and study-centre notices, plus student-submitted updates.</li>
+<li>Each notice is tagged <strong>Officially sourced</strong>, <strong>Pending verification</strong> or <strong>Community submitted</strong>, with source URL and publication, review and expiry dates.</li>
+<li>A <strong>portal status board</strong> (up / slow / down / maintenance), from admin posts and student reports.</li>
+</ul>
+<h3>4.14 Study-Centre Directory</h3>
+<p>Contacts, map, services, centre notices, student corrections, centre groups, and digital service requests.</p>
+<h3>4.15 Community</h3>
+<ul>
+<li>Faculty, department, course and centre groups; topic discussions; Q&amp;A with upvotes and best answer.</li>
+<li>Study groups, resource sharing, private messages, contributor badges.</li>
+<li>Report/block, moderation tools, admin announcements.</li>
+<li>Community answers are never treated as verified.</li>
+</ul>
+<h3>4.16 Graduation Progress</h3>
+<p>Programme requirements, credits earned vs required, outstanding courses, project and SIWES status, checklist, % complete. It's a planning aid only.</p>
+<h3>4.17 Projects and SIWES Tracker</h3>
+<ul>
+<li><strong>Project:</strong> topic, supervisor, milestones, chapter submission dates, feedback notes.</li>
+<li><strong>SIWES:</strong> placement, logbook entries, deadlines.</li>
+</ul>
+<h3>4.18 Getting Started and Digital Skills</h3>
+<p>A 3–5 minute guided onboarding, plus tutorials on NOUN's portals, e-learning, CBT exams, this app, and low-data tips.</p>
+<h3>4.19 Notifications</h3>
+<ul>
+<li><strong>Channels:</strong> push, in-app, email, optional SMS.</li>
+<li><strong>Events:</strong> TMA, exam, registration, payment and subscription reminders; "results may be out — sync now"; new materials and lessons; announcements; community replies; complaint follow-ups; study and streak reminders; download complete.</li>
+<li>Per-channel user controls.</li>
+</ul>
+<h3>4.20 AI Student Assistant</h3>
+<p>Available outside a course:
+- Explain concepts, summarise the student's materials, make revision notes and quizzes, plan studies.
+- Explain NOUN procedures from our verified FAQ knowledge base; help with the app.
+- Cites sources and separates official NOUN policy from general advice.</p>
+<h3>4.21 Facilitator Connect <em>(Phase 3)</em></h3>
+<p>Facilitator directory, messaging and consultation booking. Requires facilitators to opt in, or a NOUN partnership.</p>
+<hr />
+<h2 id="s5">5. PART B — AI CLASSROOM: FUNCTIONAL REQUIREMENTS</h2>
+<h3>5.1 Course Catalogue and Enrolment</h3>
+<ul>
+<li>Search by code or title; filter by faculty and level; previews; faculty colour accents.</li>
+<li>"Recommended for your semester", based on the student's courses.</li>
+<li>Enrol or buy.</li>
+</ul>
+<h3>5.2 AI Course Creation Studio (admin)</h3>
+<ul>
+<li><strong>PDF processing:</strong> multiple PDFs per course; text, heading, table, formula and reference extraction; OCR for scanned pages; vision models for diagrams; page references kept.</li>
+<li><strong>AI curriculum builder:</strong> generates the outline, modules, lessons, objectives, subtopics, key points, definitions, examples, case studies, summaries, revision material and assessment suggestions. Admins can edit, reorder and approve everything.</li>
+<li><strong>Lesson generation:</strong> lecturer scripts, slides, diagrams, notes and questions.</li>
+<li><strong>Rules:</strong> keep the original course scope; never invent curriculum requirements; never silently drop examinable topics.</li>
+<li><strong>Content status flow:</strong> Draft → AI Generated → Under Review → Approved → Published. Versions can be compared, regenerated or rolled back, and reviewer comments are kept.</li>
+</ul>
+<h3>5.3 Lesson Structure</h3>
+<p>Each lesson contains:
+1. Objectives
+2. Lecturer introduction
+3. Explanation
+4. Examples
+5. Demonstration or diagram
+6. In-lesson knowledge checks
+7. Ask the Lecturer
+8. End-of-lesson quiz
+9. Summary
+10. Revision exercises
+11. Assignment</p>
+<h3>5.4 AI Teaching Engine and Ask My Lecturer</h3>
+<ul>
+<li>Knows the current course, module, lesson, objectives and the student's history. It must not behave like a generic chatbot.</li>
+<li><strong>Capabilities:</strong> introduce, teach step by step, simplify, give examples, explain diagrams, demonstrate calculations, compare concepts, ask and answer questions, repeat, summarise, generate revision questions, recommend the next lesson.</li>
+<li>Text and voice input, with conversation history.</li>
+<li>Uses RAG over approved course content and cites course sections.</li>
+<li>Refuses to write TMA answers and teaches the concept instead.</li>
+</ul>
+<h3>5.5 AI Lecturer Avatar System</h3>
+<p><strong>A. Profiles:</strong>
+- Professional <strong>African male and female lecturers</strong> first; international and customised options later.
+- Names, bios, attire, voice selection, assignment per course or faculty, preview and selection.</p>
+<p><strong>B. Animation:</strong>
+- Lip sync, facial expressions, head movement, gestures where supported.
+- Listening, thinking and speaking states; subtitles; full-screen mode.</p>
+<p><strong>C. Recorded lectures (Milestone 1, MVP).</strong> <strong>Decided default: the on-device avatar.</strong>
+- AI writes the script and slides; TTS generates the audio once, with word/viseme timing data.
+- The app animates the avatar locally, lip-synced, beside slides that change on cue.
+- Downloads are about 15 MB per hour, work offline and cost only the TTS.
+- <strong>Optional:</strong> admins can render provider video (HeyGen, Synthesia or similar) per course, for intros, marketing or premium courses.
+- All media is generated once, reviewed, stored and reused.</p>
+<p><strong>D. Live interactive lecturer (Milestone 2, Phase 3):</strong>
+- Real-time speech recognition and TTS, voice conversation and context-aware answers.
+- Interruptions and follow-ups; on-screen diagrams; session history.
+- Session limits, metering and monitoring.</p>
+<p><strong>E. Interface:</strong> full-screen and picture-in-picture avatar, slides alongside, voice and text input, mic and speaker controls, subtitles, pause and replay, Q&amp;A panel, lesson navigation, exit and resume.</p>
+<p><strong>F. Architecture:</strong> a modular <strong>avatar service behind an adapter</strong>, so providers can be swapped. NOUN Companion owns the lecturer profiles, sessions, course context and interface.</p>
+<h3>5.6 Watch (Video / Avatar Lessons)</h3>
+<p>Avatar lecture with slides, diagrams and subtitles; chapters; speed control; full-screen; resume; adaptive quality; download where permitted; completion tracking.</p>
+<h3>5.7 Listen (Audio and Podcast)</h3>
+<ul>
+<li>Lecture narration, plus a <strong>podcast mode</strong> (conversational, single or multiple speakers) and audio summaries.</li>
+<li>Background playback, lock-screen controls, 0.75–2× speed, chapters, bookmarks, sleep timer, resume, offline, progress sync.</li>
+<li><strong>Driving Mode:</strong> voice-only, large controls, minimal visuals. Students must never be encouraged to use the screen while driving.</li>
+</ul>
+<h3>5.8 Read (Notes)</h3>
+<ul>
+<li>Notes, simplified explanations, definitions, key points, tables, formulas, diagrams, references.</li>
+<li>Highlights, personal notes, search within a lesson, download/export where permitted.</li>
+<li>Switching between watch, listen and read <strong>keeps the student's place</strong>.</li>
+</ul>
+<h3>5.9 Interactive Diagrams</h3>
+<p>Architecture, network topology, flowcharts, processes, maths charts, scientific diagrams, accounting flows, ER diagrams, programme flow. Students tap a part of a diagram to see its explanation.</p>
+<h3>5.10 Assessments and Examinations</h3>
+<ul>
+<li><strong>Types:</strong> lesson quizzes, module tests, course practice exams, timed mocks.</li>
+<li><strong>Question formats:</strong> MCQ, true/false, fill-in-the-gap, short answer, essay, practical.</li>
+<li><strong>Features:</strong> question bank, randomised questions and options, configurable rules, auto-marking, AI-assisted marking against rubrics, explanations, attempt history, performance reports, weak-topic identification, revision recommendations.</li>
+<li>AI-generated questions must be reviewed before use.</li>
+<li>The same assessment engine powers the Companion's CBT practice (§4.9).</li>
+</ul>
+<h3>5.11 AI Oral Assessment <em>(Phase 3)</em></h3>
+<p>The lecturer asks questions aloud and the student answers by microphone. The app transcribes the answer, scores it against a rubric, gives feedback and keeps history. Labelled as AI practice, not an official exam.</p>
+<h3>5.12 Practical Laboratories <em>(Phase 3)</em></h3>
+<ul>
+<li><strong>Computing:</strong> HTML/CSS, JavaScript, PHP, SQL, Python, algorithms, debugging, networking simulation, subnetting, database design.</li>
+<li><strong>Mathematics:</strong> step-by-step solving, algebra, formulas, graph plotting.</li>
+<li><strong>Accounting/Business:</strong> bookkeeping, financial statements, budgeting, case studies.</li>
+<li><strong>Science:</strong> interactive diagrams, formula calculators, simulated experiments.</li>
+<li>Code runs <strong>only in an isolated sandbox</strong>, with time and memory limits, never on the main server.</li>
+</ul>
+<h3>5.13 Personalised Learning</h3>
+<ul>
+<li>Detects weak topics, repeated wrong answers and incomplete lessons.</li>
+<li><strong>Loop:</strong> identify → recommend lesson → simpler explanation → extra practice → retest → update mastery.</li>
+<li>"What to study next" suggestions.</li>
+</ul>
+<h3>5.14 Progress and Analytics</h3>
+<ul>
+<li>Course, module and lesson completion; video and audio progress; scores; attempts; study time; streaks; weak topics; reports.</li>
+<li>Mastery is tracked per learning objective and based on assessment results, not watch time.</li>
+</ul>
+<h3>5.15 Offline Learning and Sync</h3>
+<ul>
+<li>Download notes, PDFs, audio, avatar lectures, video and approved quizzes; storage manager.</li>
+<li>Progress, bookmarks and notes saved locally.</li>
+<li>Sync without duplicates, and newer data always wins.</li>
+<li>Offline records carry <code>local_id</code>, <code>server_id</code>, <code>sync_status</code>, <code>updated_at</code>, <code>last_synced_at</code>.</li>
+<li>Live AI and Portal Sync require internet.</li>
+</ul>
+<h3>5.16 Certificates and Achievements</h3>
+<p>Course certificates (issued by NOUN Companion, never presented as university qualifications), badges, milestones, streak awards and assessment achievements.</p>
+<hr />
+<h2 id="s6">6. MONETISATION AND PAYMENTS</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Free Explorer</strong></th>
+<th><strong>Single Course</strong></th>
+<th><strong>Semester Pass</strong></th>
+<th><strong>Premium All-Access</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All Companion planning, Portal Sync, guides, complaints, payment records, announcements, community</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Library &amp; offline downloads</td>
+<td>Limited</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>CBT practice</td>
+<td>Sample</td>
+<td>That course</td>
+<td>Semester courses</td>
+<td>All</td>
+</tr>
+<tr>
+<td>AI assistant / lecturer</td>
+<td>Few questions/day</td>
+<td>Standard</td>
+<td>Standard</td>
+<td>Advanced, higher limit</td>
+</tr>
+<tr>
+<td>AI Classroom courses</td>
+<td>Preview lessons</td>
+<td>1 course</td>
+<td>Semester courses</td>
+<td>All eligible</td>
+</tr>
+<tr>
+<td>Certificates</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Live avatar, oral assessments, advanced analytics</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>✓ (capped)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Payments:</strong>
+- <strong>Paystack first</strong> (card, bank transfer, USSD); Flutterwave later.
+- Webhook signature verification, receipts and invoices, renewal, entitlement management.
+- Coupons and campaigns, refunds, failed-payment handling.
+- The access period must be shown before payment.</p>
+<p><strong>Separate access from AI usage:</strong> course access (entitlements) and AI usage allowances must be managed separately. Running out of AI allowance never locks paid content.</p>
+<p><strong>Pricing:</strong> naira prices will be set after Phase 0 measures the cost per lesson and per AI conversation.</p>
+<hr />
+<h2 id="s7">7. ADMINISTRATION DASHBOARD</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overview &amp; analytics</td>
+<td>Users, engagement, retention, KPIs, sales, completion, AI and media spend, Portal Sync success rate</td>
+</tr>
+<tr>
+<td>Users &amp; roles</td>
+<td>Students, admins, reviewers, instructors, moderators; suspension; activity logs; admin MFA</td>
+</tr>
+<tr>
+<td>Academic data</td>
+<td>Faculties, departments, programmes, levels, semesters, sessions, catalogue, grading scales, programme requirements</td>
+</tr>
+<tr>
+<td><strong>Portal Sync management</strong></td>
+<td>Page-parser rules (versioned, testable, remotely published), sync monitoring and failure alerts, matric-link disputes, OTP settings</td>
+</tr>
+<tr>
+<td>Calendar, announcements, portal status</td>
+<td>Publish with sources; review submissions; verification status</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>Resources with licence info; moderation of shared files</td>
+</tr>
+<tr>
+<td>Guides &amp; tutorials</td>
+<td>Portal links, step-by-step guides, onboarding tutorials</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>Tickets, complaint templates, FAQ knowledge base, escalation rules</td>
+</tr>
+<tr>
+<td>Community</td>
+<td>Reports, moderation, bans</td>
+</tr>
+<tr>
+<td>Study centres</td>
+<td>Directory, corrections, service-request routing</td>
+</tr>
+<tr>
+<td><strong>Course Studio</strong></td>
+<td>PDF processing and OCR, curriculum builder, script editor, diagram studio, question and assessment builder, rubrics, QA workflow, publishing, versioning and rollback</td>
+</tr>
+<tr>
+<td><strong>Avatar &amp; Lecturer Studio</strong></td>
+<td>Profiles, voices, course assignment, previews, render jobs, live-avatar config, provider settings, session monitoring</td>
+</tr>
+<tr>
+<td>Media library</td>
+<td>Video, audio, PDF and image assets; generation jobs; storage; replace and version</td>
+</tr>
+<tr>
+<td>Labs</td>
+<td>Environments, exercises, results</td>
+</tr>
+<tr>
+<td>AI configuration</td>
+<td>Providers, models, API keys, prompts, knowledge base, rate limits, token and speech cost reports</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Plans, payments, subscriptions, invoices, refunds, coupons, campaigns, revenue</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Notification campaigns, integrations, settings, immutable audit log</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Roles:</strong> Super Admin · Platform Admin · Academic Content Manager · Content Reviewer · Student Support Officer · Community Moderator · Finance &amp; Subscription Manager.</p>
+<hr />
+<h2 id="s8">8. AI ARCHITECTURE</h2>
+<ul>
+<li><strong>Services:</strong> document analysis, outline and lesson generation, script generation, question generation, tutoring, assessment marking, STT, TTS, avatar rendering, live avatar, recommendations, performance analysis.</li>
+<li><strong>Provider adapters for everything.</strong> Suggested defaults:</li>
+<li>Course generation and scripts: a top-tier model (e.g. Claude Opus 5.5).</li>
+<li>Tutor, assistant and marking: a fast, low-cost model (e.g. Claude Sonnet 5.5 / Haiku 5.5).</li>
+<li>TTS/STT: ElevenLabs or OpenAI.</li>
+<li>Live avatar: HeyGen, Synthesia or equivalent.</li>
+<li><strong>Retrieval:</strong> PostgreSQL + pgvector over approved course content and the NOUN FAQ knowledge base. Answers cite sources.</li>
+<li><strong>Cost control:</strong></li>
+<li>Generate media once and reuse it.</li>
+<li>Cache common answers.</li>
+<li>Set AI allowances per plan and meter live-avatar minutes.</li>
+<li>Report cost per course and per student.</li>
+</ul>
+<hr />
+<h2 id="s9">9. USER INTERFACE AND BRAND</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>HEX</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary green</td>
+<td><code>#087A43</code></td>
+<td>Brand, primary actions, navigation</td>
+</tr>
+<tr>
+<td>Deep green</td>
+<td><code>#064E32</code></td>
+<td>Headers, dark sections</td>
+</tr>
+<tr>
+<td>Accent red</td>
+<td><code>#C62828</code></td>
+<td>Important actions, alerts (sparingly)</td>
+</tr>
+<tr>
+<td>Golden yellow</td>
+<td><code>#F2C94C</code></td>
+<td>Progress, highlights, achievements</td>
+</tr>
+<tr>
+<td>White</td>
+<td><code>#FFFFFF</code></td>
+<td>Cards, backgrounds</td>
+</tr>
+<tr>
+<td>Soft green</td>
+<td><code>#F5F8F5</code></td>
+<td>App background, secondary surfaces</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are approximations inspired by NOUN's identity, not official NOUN specifications.</p>
+<p><strong>Faculty accents</strong> (course headers and progress bars):
+- Agricultural Sciences: lemon green
+- Arts: light brown
+- Computing: yellow
+- Education: purple
+- Health Sciences: ox-blood
+- Law: grey
+- Management Sciences: green
+- Sciences: sky blue
+- Social Sciences: orange</p>
+<p><strong>Requirements:</strong>
+- Mobile-first and responsive; light and dark modes; accessible type and contrast.
+- Attractive course cards; a professional lecturer interface.
+- Data-saver mode; good performance on low-end Android phones.</p>
+<hr />
+<h2 id="s10">10. TECHNOLOGY STACK</h2>
+<p><strong>Decided: TypeScript end to end.</strong> One language for every developer; GPA/CGPA rules, parsers, scoring, sync rules, validation and types are written once in shared packages and used on web, mobile and server.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web (student, admin, studio)</td>
+<td>Next.js + TypeScript, Tailwind, shadcn/ui</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>React Native (Expo): SQLite offline store, background audio, in-app browser for Portal Sync, ML Kit OCR</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Node (Next.js routes or service), versioned REST <code>/api/v1</code>, OpenAPI</td>
+</tr>
+<tr>
+<td>Jobs</td>
+<td>Redis + BullMQ (PDF/OCR, AI generation, TTS, rendering, notifications)</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>PostgreSQL + pgvector</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>S3-compatible + CDN; FFmpeg</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>Token-based, OTP via email/SMS (e.g. Termii)</td>
+</tr>
+<tr>
+<td>Push</td>
+<td>Firebase Cloud Messaging (via Expo)</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>Paystack, then Flutterwave</td>
+</tr>
+<tr>
+<td>Labs</td>
+<td>Isolated code-execution sandbox</td>
+</tr>
+<tr>
+<td>Ops</td>
+<td>Sentry, Docker, GitHub, automated backups</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Repository layout (monorepo, pnpm + Turborepo):</strong>
+- <code>apps/web</code>: Next.js (student web, admin, Course Studio, API routes)
+- <code>apps/mobile</code>: Expo React Native (Android, iOS)
+- <code>apps/worker</code>: Node job workers (BullMQ)
+- <code>packages/core</code>: shared domain logic (grading/CGPA, sync rules, scoring, Portal Sync parsers)
+- <code>packages/db</code>: schema, migrations and typed queries (e.g. Drizzle or Prisma)
+- <code>packages/api-client</code>: typed API client generated from OpenAPI
+- <code>packages/ui</code>: design tokens and shared UI pieces
+- Strict TypeScript, ESLint and Prettier, Vitest (unit tests), Playwright (web tests), Detox or Maestro (mobile tests), GitHub Actions CI</p>
+<p><strong>Architecture:</strong> a modular monolith. Modules: <code>identity</code> · <code>portal-sync</code> · <code>academics</code> · <code>calendar</code> · <code>results</code> · <code>documents</code> · <code>library</code> · <code>support</code> · <code>payment-records</code> · <code>announcements</code> · <code>community</code> · <code>notifications</code> · <code>lms</code> · <code>studio</code> · <code>assessments</code> · <code>labs</code> · <code>ai</code> · <code>avatar</code> · <code>media</code> · <code>billing</code> · <code>analytics</code></p>
+<p><strong>Main endpoint groups:</strong>
+- <code>auth</code>
+- <code>student</code> (profile, dashboard, courses, results, documents, tasks, study-plan, payment-records, projects)
+- <code>portal-sync</code> (parsers, runs, items, otp/send, otp/verify)
+- <code>academic</code>
+- <code>calendar</code>, <code>announcements</code>, <code>portal-status</code>, <code>guides</code>
+- <code>resources</code>
+- <code>support</code>
+- <code>community</code>
+- <code>notifications</code>
+- <code>lms</code>
+- <code>tutor</code>
+- <code>assessments</code>
+- <code>labs</code>
+- <code>avatar</code>
+- <code>billing</code> (incl. webhooks)
+- <code>admin/*</code> and <code>studio/*</code></p>
+<hr />
+<h2 id="s11">11. DATABASE MODULES</h2>
+<ul>
+<li><strong>Identity &amp; ops:</strong> users · user_profiles · roles · permissions · user_devices · user_sessions · consents · notifications · audit_logs · sync_operations</li>
+<li><strong>Portal Sync:</strong> portal_connections · portal_sync_runs · portal_sync_items · portal_otps · portal_page_parsers</li>
+<li><strong>Academic structure:</strong> faculties · departments · programmes · programme_requirements · academic_levels · academic_sessions · semesters · courses · grading_scales · study_centres</li>
+<li><strong>Companion:</strong> course_registrations · course_results · student_documents · document_extractions · extracted_course_results · student_tasks · study_plans · calendar_events · academic_data_sources · announcements · announcement_submissions · portal_links · portal_guides · portal_status_reports · tutorials · learning_resources · resource_downloads · material_collections · bookmarks · student_notes · support_tickets · support_messages · complaint_records · exam_incidents · payment_records · projects · siwes_logs · centre_service_requests</li>
+<li><strong>Community:</strong> discussion_groups · discussion_topics · discussion_posts · discussion_replies · votes · discussion_reports</li>
+<li><strong>LMS content:</strong> course_versions · course_material_sources · course_licences · course_modules · course_lessons · lesson_content · lesson_objectives · lesson_resources · lesson_diagrams · lesson_notes · lecturer_scripts · media_assets · media_generation_jobs · content_reviews · content_versions</li>
+<li><strong>AI &amp; avatar:</strong> ai_providers · ai_models · ai_lecturers · ai_avatar_profiles · ai_avatar_configurations · ai_sessions · ai_messages · avatar_sessions · ai_usage_records · knowledge_documents · doc_chunks</li>
+<li><strong>Learning:</strong> course_enrolments · course_entitlements · lesson_progress · learning_bookmarks · learning_streaks · mastery_records · learning_recommendations · certificates · achievements · course_reviews</li>
+<li><strong>Assessment:</strong> assessments · assessment_questions · question_options · marking_rubrics · assessment_attempts · student_responses · assessment_results · oral_assessments</li>
+<li><strong>Labs:</strong> lab_environments · lab_exercises · lab_sessions · lab_submissions · lab_results</li>
+<li><strong>Commerce:</strong> subscription_plans · subscriptions · orders · payments · invoices · refunds · coupons · promotional_campaigns</li>
+</ul>
+<p><strong>Rules:</strong>
+- UUIDs on everything exposed through the API.
+- Profile data stored separately from login credentials.
+- Times stored in UTC.
+- Soft deletes where appropriate.
+- <code>source</code> and <code>verified</code> on every academic record.
+- Encrypted documents.
+- Indexes on matric number, course code, session and user IDs.
+- <strong>Unique matric number per account.</strong>
+- <strong>No NOUN passwords or cookies stored anywhere.</strong>
+- Entitlements are separate from AI usage.
+- Mastery is tracked per objective.</p>
+<hr />
+<h2 id="s12">12. SECURITY, RELIABILITY AND PERFORMANCE</h2>
+<ul>
+<li>HTTPS everywhere; Argon2id/bcrypt passwords; OTP verification; rate limiting.</li>
+<li>RBAC; admin MFA; immutable audit logs.</li>
+<li>Encryption at rest; secure API-key storage.</li>
+<li>Upload validation and malware scanning; input validation against SQL injection and XSS; CSRF protection; payment webhook verification.</li>
+<li>Session and device revocation.</li>
+<li><strong>Portal Sync:</strong></li>
+<li>No NOUN credential handling, and no code injected into NOUN's login page.</li>
+<li>Cookies cleared after each sync.</li>
+<li>Rate limits on OTPs and syncs, and lockout after repeated wrong codes.</li>
+<li>Sync logs never contain credentials or full page content.</li>
+<li>AI usage limits; sandboxed lab execution; access control on media; protected offline content.</li>
+<li>Backups with restore tests; disaster recovery; monitoring and error logging.</li>
+<li>NDPA 2023 compliance.</li>
+<li>Optimised for low bandwidth and affordable data.</li>
+</ul>
+<hr />
+<h2 id="s13">13. DEVELOPMENT PHASES AND ROADMAP</h2>
+<h3>Phase 0 — Foundations (Weeks 1–3)</h3>
+<ul>
+<li>Requirements specification, UI/UX for both parts, data model, API spec, privacy plan.</li>
+<li><strong>One-lesson production test</strong> (script → TTS → slides → on-device avatar), measuring quality and cost.</li>
+<li><strong>Portal Sync test:</strong></li>
+<li>Check that NOUN's login works inside the in-app browser (cookies, CAPTCHA).</li>
+<li>Check that the profile, courses and results pages can be read reliably.</li>
+<li><strong>Legal opinion</strong> from a Nigerian tech lawyer on Portal Sync (NOUN terms of use, Cybercrimes Act 2015, NDPA 2023), and the consent text.</li>
+<li>Course licence checks; seed data (catalogue, grading scale, study centres, portal links, guides).</li>
+</ul>
+<h3>Phase 1 — MVP "v1.0" (Weeks 4–18), Web + Android</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Weeks</th>
+<th>Student Companion</th>
+<th>AI Classroom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4–5</td>
+<td>Accounts &amp; profile, consent, roles, admin shell, audit log</td>
+<td>Course/version model, Studio shell</td>
+</tr>
+<tr>
+<td>6–7</td>
+<td>Dashboard, courses &amp; semesters, calendar + study plan, TMA tracker, NOUN Services launcher &amp; guides, onboarding tutorials</td>
+<td>PDF ingestion and OCR, AI curriculum builder, review workflow</td>
+</tr>
+<tr>
+<td>8–9</td>
+<td>Results &amp; CGPA with document import and missing-score flags; <strong>NOUN Portal Sync</strong> (profile, photo, courses, results) with OTP; sign-up integration</td>
+<td>Scripts, slides, diagrams; TTS audio jobs</td>
+</tr>
+<tr>
+<td>10–11</td>
+<td>Announcements, portal status board, notifications</td>
+<td>Lesson player: on-device avatar lecture, audio, notes</td>
+</tr>
+<tr>
+<td>12–13</td>
+<td>Complaint assistant + support tickets, payment records with receipt OCR</td>
+<td>Quizzes, module tests, progress &amp; mastery, basic remediation; Ask My Lecturer (text)</td>
+</tr>
+<tr>
+<td>14–15</td>
+<td>Library with offline reader, CBT practice basics</td>
+<td>Paystack: course purchase, semester pass, entitlements</td>
+</tr>
+<tr>
+<td>16–18</td>
+<td>Android app for both parts, offline sync, push</td>
+<td>Security testing, pilot with 100–300 students, fixes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MVP launch:</strong> the Companion core, including Portal Sync, plus 6–8 AI courses (GST + Computing).</p>
+<h3>Phase 2 — "v2.0" (Months 5–8)</h3>
+<ul>
+<li>Community, study-centre directory, graduation tracker, projects &amp; SIWES, AI student assistant.</li>
+<li>Library notes and highlights; full CBT centre; Portal Sync for TMA scores and payments.</li>
+<li>iOS app; voice questions; Driving Mode; multi-speaker podcasts.</li>
+<li>Interactive diagrams; full personalised learning; certificates &amp; badges.</li>
+<li>Subscriptions, coupons and promotions; dark mode; more courses.</li>
+</ul>
+<h3>Phase 3 — "v3.0" (Month 9+)</h3>
+<ul>
+<li>Live interactive avatar; AI oral assessments; practical labs.</li>
+<li>Facilitator connect; local-language explanation modes (Yoruba, Hausa, Igbo, Pidgin); advanced analytics.</li>
+<li>NOUN partnership and Level 2/3 integration.</li>
+</ul>
+<p><em>Assumes 3 developers. The full feature set takes about 9–12 months, with a paying product live at week 18.</em></p>
+<hr />
+<h2 id="s14">14. TEAM</h2>
+<ul>
+<li>Product owner</li>
+<li>2 full-stack TypeScript developers (Next.js, Node, PostgreSQL)</li>
+<li>1 React Native (Expo) developer</li>
+<li>Part-time UI/UX designer</li>
+<li>Part-time AI/media engineer</li>
+<li>1–2 part-time subject reviewers per pilot course</li>
+<li>Part-time content and community moderator</li>
+<li>QA from week 12</li>
+<li>Legal counsel (Phase 0)</li>
+</ul>
+<hr />
+<h2 id="s15">15. DEVELOPMENT DELIVERABLES</h2>
+<ol>
+<li>Requirements specification and technical architecture documentation.</li>
+<li>UI/UX designs (web and mobile, both parts).</li>
+<li>Responsive web application (student, admin, Course Studio).</li>
+<li>Android and iOS applications.</li>
+<li>Backend API with OpenAPI documentation.</li>
+<li>Database schema and migrations.</li>
+<li><strong>NOUN Portal Sync module</strong> (in-app browser, parsers, review screen, OTP verification, parser admin).</li>
+<li>Document import (PDF and OCR) for results, slips and receipts.</li>
+<li>All Student Companion modules (§4).</li>
+<li>AI course generation engine and Course Studio.</li>
+<li>AI teaching engine, Ask My Lecturer and AI student assistant.</li>
+<li>AI lecturer avatar system (on-device recorded avatar; live avatar in Phase 3).</li>
+<li>Watch, listen and read lesson modules.</li>
+<li>Assessment engine; oral assessments and labs (Phase 3).</li>
+<li>Progress, mastery and analytics.</li>
+<li>Payments and subscriptions.</li>
+<li>Administration dashboard.</li>
+<li>Offline learning and sync.</li>
+<li>Test, security and deployment documentation.</li>
+<li>Complete source code; administrator and user manuals.</li>
+</ol>
+<hr />
+<h2 id="s16">16. TESTING AND ACCEPTANCE CRITERIA</h2>
+<p>The platform is ready for production when:</p>
+<ol>
+<li>Students can register, verify by OTP, onboard and see their dashboard.</li>
+<li><strong>Portal Sync:</strong>
+   - The student signs in on NOUN's real page in the app.
+   - Profile, photo, courses and results are read and shown for review.
+   - Nothing saves without a valid OTP sent to the NOUN profile contact.
+   - Mismatched matric numbers are blocked.
+   - No NOUN credential or cookie is stored anywhere (verified by security review).</li>
+<li>Document import works for result statements, slips and receipts, with student confirmation.</li>
+<li>Semesters, calendar, study plan, TMA tracker and reminders work; CGPA is calculated correctly and missing scores are flagged.</li>
+<li>The complaint assistant generates a letter and tracks the official reference.</li>
+<li>Admins can build the academic structure and courses; PDFs become editable outlines and lessons; nothing publishes without approval.</li>
+<li>The on-device avatar presents lessons with synced speech and subtitles; audio and notes work, and switching formats keeps the student's place.</li>
+<li>The AI lecturer answers in context with citations and refuses to write TMA answers.</li>
+<li>Assessments score correctly and remediation triggers.</li>
+<li>Progress and mastery are recorded accurately.</li>
+<li>Offline downloads and sync work without data loss or duplicates.</li>
+<li>Payments, webhooks and entitlements work, including failures and renewals.</li>
+<li>Labs run securely in isolation (Phase 3).</li>
+<li>Roles, security controls and audit logs work.</li>
+<li>The app performs reliably on low-end Android phones, iOS and web.</li>
+</ol>
+<hr />
+<h2 id="s17">17. KEY RISKS AND CONSIDERATIONS</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Course-material licensing</td>
+<td>Licence check per PDF; seek NOUN permission; fallback to original content</td>
+</tr>
+<tr>
+<td>Looking like an official NOUN app</td>
+<td>Independence notice, no NOUN logo, NOUN Companion-branded certificates, seek partnership</td>
+</tr>
+<tr>
+<td>Portal Sync blocked or changed by NOUN, or challenged legally</td>
+<td>Student-driven, low-traffic sync; remote parser updates; PDF/screenshot fallback; legal opinion in Phase 0; seek NOUN partnership</td>
+</tr>
+<tr>
+<td>Someone importing another student's data</td>
+<td>OTP to the NOUN profile contact; one account per matric number; mismatch blocks sync</td>
+</tr>
+<tr>
+<td>AI teaching wrong facts</td>
+<td>Mandatory review workflow; RAG with citations; "report an error" button</td>
+</tr>
+<tr>
+<td>OCR or parsing errors</td>
+<td>Student confirms every value; source kept; labelled unofficial</td>
+</tr>
+<tr>
+<td>Media and AI costs</td>
+<td>On-device avatar default; generate once; allowances; metered live sessions; cost dashboard</td>
+</tr>
+<tr>
+<td>Students' data costs</td>
+<td>Small downloads, offline mode, data-saver</td>
+</tr>
+<tr>
+<td>Scope creep</td>
+<td>Staged releases (§13)</td>
+</tr>
+<tr>
+<td>Cheating</td>
+<td>No TMA answers; licensed questions only; practice labels</td>
+</tr>
+<tr>
+<td>Lab code abuse</td>
+<td>Isolated sandbox with limits</td>
+</tr>
+<tr>
+<td>Community abuse</td>
+<td>Moderation from day one</td>
+</tr>
+<tr>
+<td>Personal data</td>
+<td>NDPA compliance, encryption, consent, deletion and export</td>
+</tr>
+<tr>
+<td>Avatar vendor lock-in</td>
+<td>Adapter layer; we own profiles, sessions and the interface</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="s18">18. FINAL PRODUCT VISION</h2>
+<p>NOUN Companion combines a <strong>student companion</strong> with an <strong>AI virtual classroom</strong>:
+- It brings a student's scattered NOUN information into one dashboard through student-controlled Portal Sync, without NOUN's API and without holding their password.
+- It gives every student an AI lecturer who teaches, explains, tests and guides them through each course.</p>
+<p>Build it as a <strong>modular platform around one shared course knowledge base</strong>. The avatar, course generation, assessments, audio, tutor and companion tools should all draw on it, so web and mobile feel like one consistent product rather than a set of separate features.</p>
+<p><strong>NOUN Companion — Learn at your place, at your pace.</strong></p></main>
+</body></html>
