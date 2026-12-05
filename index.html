@@ -66,7 +66,7 @@ hr{display:none}
 <div class="part"><b>A · Student Companion</b><span>Profile, NOUN Portal Sync, courses, results &amp; CGPA, calendar, TMAs, complaints, payments, library, community. Mostly free.</span></div>
 <div class="part b"><b>B · AI Classroom</b><span>Course PDFs taught by an AI lecturer avatar: watch, listen, read, ask, practise, get assessed. Paid.</span></div>
 </div></div>
-<div class="facts"><span><strong>Stack</strong> Next.js · Expo · Node · PostgreSQL</span><span><strong>MVP</strong> 18 weeks, web + Android</span><span><strong>Status</strong> Independent, not affiliated with NOUN</span></div>
+<div class="facts"><span><strong>Stack</strong> Next.js · Expo · Node · PostgreSQL</span><span><strong>MVP</strong> 18 weeks, web, Android + iOS</span><span><strong>Status</strong> Independent, not affiliated with NOUN</span></div>
 </header>
 <nav aria-label="Sections"><a href="#s1">1. Project Overview</a><a href="#s2">2. Project Objectives</a><a href="#s3">3. Independence &amp; Noun Data Rules (Mandatory)</a><a href="#s4">4. Part A — Student Companion: Functional Requirements</a><a href="#s5">5. Part B — Ai Classroom: Functional Requirements</a><a href="#s6">6. Monetisation And Payments</a><a href="#s7">7. Administration Dashboard</a><a href="#s8">8. Ai Architecture</a><a href="#s9">9. User Interface And Brand</a><a href="#s10">10. Technology Stack</a><a href="#s11">11. Database Modules</a><a href="#s12">12. Security, Reliability And Performance</a><a href="#s13">13. Development Phases And Roadmap</a><a href="#s14">14. Team</a><a href="#s15">15. Development Deliverables</a><a href="#s16">16. Testing And Acceptance Criteria</a><a href="#s17">17. Key Risks And Considerations</a><a href="#s18">18. Final Product Vision</a></nav>
 <main id="doc"><h2 id="s1">1. PROJECT OVERVIEW</h2>
@@ -512,7 +512,8 @@ hr{display:none}
 </tbody>
 </table></div>
 <p><strong>Payments:</strong>
-- <strong>Paystack first</strong> (card, bank transfer, USSD); Flutterwave later.
+- <strong>Paystack first</strong> on web (card, bank transfer, USSD); Flutterwave later.
+- <strong>In the iOS and Android apps</strong>, courses and passes bought inside the apps go through <strong>Apple In-App Purchase</strong> and <strong>Google Play Billing</strong>, as both stores require for digital content (RevenueCat manages both). The store fee, usually 15% for small developers, is built into in-app prices, and the apps must not point students to a cheaper web checkout unless store rules allow it. A purchase on any platform unlocks the course everywhere through the same entitlement.
 - Webhook signature verification, receipts and invoices, renewal, entitlement management.
 - Coupons and campaigns, refunds, failed-payment handling.
 - The access period must be shown before payment.</p>
@@ -672,7 +673,7 @@ hr{display:none}
 <p><strong>Requirements:</strong>
 - Mobile-first and responsive; light and dark modes; accessible type and contrast.
 - Attractive course cards; a professional lecturer interface.
-- Data-saver mode; good performance on low-end Android phones.</p>
+- Data-saver mode; good performance on low-end Android phones and older iPhones.</p>
 <hr />
 <h2 id="s10">10. TECHNOLOGY STACK</h2>
 <p><strong>Decided: TypeScript end to end.</strong> One language for every developer; GPA/CGPA rules, parsers, scoring, sync rules, validation and types are written once in shared packages and used on web, mobile and server.</p>
@@ -690,7 +691,7 @@ hr{display:none}
 </tr>
 <tr>
 <td>Mobile</td>
-<td>React Native (Expo): SQLite offline store, background audio, in-app browser for Portal Sync, ML Kit OCR</td>
+<td>React Native (Expo), one codebase for Android and iOS: SQLite offline store, background audio, in-app browser for Portal Sync, ML Kit OCR; EAS Build/Submit</td>
 </tr>
 <tr>
 <td>API</td>
@@ -714,11 +715,11 @@ hr{display:none}
 </tr>
 <tr>
 <td>Push</td>
-<td>Firebase Cloud Messaging (via Expo)</td>
+<td>Expo push notifications (FCM on Android, APNs on iOS)</td>
 </tr>
 <tr>
 <td>Payments</td>
-<td>Paystack, then Flutterwave</td>
+<td>Paystack on web, then Flutterwave; Apple In-App Purchase and Google Play Billing in the apps, via RevenueCat</td>
 </tr>
 <tr>
 <td>Labs</td>
@@ -730,6 +731,15 @@ hr{display:none}
 </tr>
 </tbody>
 </table></div>
+<p><strong>iOS requirements:</strong></p>
+<ul>
+<li>Account deletion inside the app (already in the profile module; Apple requires it).</li>
+<li>Sign in with Apple, if Google or another social sign-in is ever added.</li>
+<li>Background audio and lock-screen controls for Listen mode and Driving Mode.</li>
+<li>Privacy labels and clear permission messages for camera (OCR), notifications and microphone (voice questions).</li>
+<li>Support the oldest iOS version the chosen Expo SDK allows; test on older, smaller iPhones as well as current ones.</li>
+<li>A reviewer demo account and review notes that explain Portal Sync and the independence notice, because App Store reviewers have no NOUN login.</li>
+</ul>
 <p><strong>Repository layout (monorepo, pnpm + Turborepo):</strong>
 - <code>apps/web</code>: Next.js (student web, admin, Course Studio, API routes)
 - <code>apps/mobile</code>: Expo React Native (Android, iOS)
@@ -809,12 +819,13 @@ hr{display:none}
 <li>Requirements specification, UI/UX for both parts, data model, API spec, privacy plan.</li>
 <li><strong>One-lesson production test</strong> (script → TTS → slides → on-device avatar), measuring quality and cost.</li>
 <li><strong>Portal Sync test:</strong></li>
-<li>Check that NOUN's login works inside the in-app browser (cookies, CAPTCHA).</li>
+<li>Check that NOUN's login works inside the in-app browser on both Android and iOS (cookies, CAPTCHA).</li>
 <li>Check that the profile, courses and results pages can be read reliably.</li>
 <li><strong>Legal opinion</strong> from a Nigerian tech lawyer on Portal Sync (NOUN terms of use, Cybercrimes Act 2015, NDPA 2023), and the consent text.</li>
 <li>Course licence checks; seed data (catalogue, grading scale, study centres, portal links, guides).</li>
+<li><strong>App store setup:</strong> Apple Developer Program and Google Play developer accounts in the company's name, app identifiers, EAS Build and Submit, and a check of Apple's and Google's current billing rules for Nigeria.</li>
 </ul>
-<h3>Phase 1 — MVP "v1.0" (Weeks 4–18), Web + Android</h3>
+<h3>Phase 1 — MVP "v1.0" (Weeks 4–18), Web + Android + iOS</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -856,17 +867,18 @@ hr{display:none}
 </tr>
 <tr>
 <td>16–18</td>
-<td>Android app for both parts, offline sync, push</td>
+<td>Android and iOS apps for both parts, offline sync, push, store submission</td>
 <td>Security testing, pilot with 100–300 students, fixes</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>MVP launch:</strong> the Companion core, including Portal Sync, plus 6–8 AI courses (GST + Computing).</p>
+<p><strong>MVP launch:</strong> the Companion core, including Portal Sync, plus 6–8 AI courses (GST + Computing), on web, Android and iOS.</p>
+<p>The Expo developer builds the mobile app alongside the web from week 6, from one codebase for Android and iOS, so weeks 16–18 finish the apps rather than start them. Test builds go out through Google Play internal testing and Apple TestFlight from week 12, and both store submissions go in by week 17 to leave time for Apple's review.</p>
 <h3>Phase 2 — "v2.0" (Months 5–8)</h3>
 <ul>
 <li>Community, study-centre directory, graduation tracker, projects &amp; SIWES, AI student assistant.</li>
 <li>Library notes and highlights; full CBT centre; Portal Sync for TMA scores and payments.</li>
-<li>iOS app; voice questions; Driving Mode; multi-speaker podcasts.</li>
+<li>Voice questions; Driving Mode; multi-speaker podcasts.</li>
 <li>Interactive diagrams; full personalised learning; certificates &amp; badges.</li>
 <li>Subscriptions, coupons and promotions; dark mode; more courses.</li>
 </ul>
@@ -882,7 +894,7 @@ hr{display:none}
 <ul>
 <li>Product owner</li>
 <li>2 full-stack TypeScript developers (Next.js, Node, PostgreSQL)</li>
-<li>1 React Native (Expo) developer</li>
+<li>1 React Native (Expo) developer (Android and iOS)</li>
 <li>Part-time UI/UX designer</li>
 <li>Part-time AI/media engineer</li>
 <li>1–2 part-time subject reviewers per pilot course</li>
@@ -1000,6 +1012,10 @@ hr{display:none}
 <tr>
 <td>Personal data</td>
 <td>NDPA compliance, encryption, consent, deletion and export</td>
+</tr>
+<tr>
+<td>App Store or Play Store rejection (looks official, in-app payment rules, Portal Sync questioned)</td>
+<td>Follow store billing rules; clear independence notice; reviewer demo account and notes; TestFlight from week 12, submission by week 17</td>
 </tr>
 <tr>
 <td>Avatar vendor lock-in</td>
